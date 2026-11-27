@@ -11,6 +11,7 @@ The project detects **mechanical faults** and **abnormal air pressure** on the s
 - [Data](#data)
 - [Notebooks](#notebooks)
 - [Node-RED flow](#node-red-flow)
+- [Software and equipment](#software-and-equipment)
 - [Revision analysis](#revision-analysis)
 - [How to run](#how-to-run)
 - [Known gaps and issues](#known-gaps-and-issues)
@@ -174,7 +175,7 @@ These notebooks load data from absolute Windows paths on the author's laptop. Ch
 
 ### Palettes to install
 
-Install these from Node-RED: menu → Manage palette → Install.
+Tested on Node-RED v5.0.10 with Node.js v24.22.3 (see [Software and equipment](#software-and-equipment)). Install these from Node-RED: menu → Manage palette → Install.
 
 | Palette | Nodes |
 |---|---|
@@ -191,6 +192,27 @@ The flow imports without the following, but these nodes will show errors until t
 - a Google service-account key;
 - your own Remote-RED instance (its connection code was removed from this copy);
 - the dashboard images `/images/phase1_static.jpg` to `phase4_static.jpg`.
+
+## Software and equipment
+
+### Equipment
+
+| Equipment | Manufacturer |
+|---|---|
+| FESTO MPS 500 modular production system, Handling station (pneumatic linear drive, proximity sensors, supply valve, analog manometer) | Festo Didactic SE, Denkendorf, Germany |
+| Siemens PLC, CPU 314C-2 PN/DP | Siemens AG, Munich, Germany |
+
+### Software versions
+
+| Software | Version | Where it was used |
+|---|---|---|
+| Node-RED | **v5.0.10** | Version on which the published flow (`node-red/FINAL.json`) was tested to import and run |
+| Node.js | **v24.22.3** | Runtime for the Node-RED test above (Windows 10, x64) |
+| Python | 3.10.16 | `notebooks/RandomForest_classifier_regressor.ipynb` (from the notebook's metadata) |
+| Python | 3.12.4 | `notebooks/GradientBoostingRegressor_CV.ipynb` and `notebooks/early_experiments/` (from the notebooks' metadata) |
+| Python 3.13.18, scikit-learn 1.9.1, NumPy 2.5.3, pandas 3.0.5, Matplotlib 3.11.2 | | Revision analysis (`revision/`; full list in `revision/revision_results/REAL_DATA/run_manifest.json`) |
+
+During data collection, Node-RED ran on a hosted FlowFuse instance. The Node-RED version of that instance was not recorded, so the version above is the one the flow was tested on afterwards.
 
 ## Revision analysis
 
